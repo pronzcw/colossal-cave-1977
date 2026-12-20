@@ -1,0 +1,33 @@
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   Copyright 2026 pronzcw (Colossal Cave Adventure 1977 Bilingual Web Edition)
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+-------------------------------------------------------------------------------
+THIRD-PARTY & HISTORICAL CONTENT NOTICES
+-------------------------------------------------------------------------------
+
+1. Original 1977 Colossal Cave Adventure Data (`advent.dat` / original English
+   room descriptions, object texts, messages, and travel tables):
+   Originally created by Will Crowther (1976) and expanded by Don Woods (1977),
+   distributed historically in the Public Domain.
+
+2. Canonical 1977 Engine Logic Reference:
+   The JavaScript engine (`src/engine/game.js`) was ported with reference to
+   Brandon Rhodes's faithful Python port of the 1977 PDP-10 Fortran version:
+   https://github.com/brandon-rhodes/python-adventure
+   Copyright 2010-2015 Brandon Rhodes, licensed under the Apache License,
+   Version 2.0.

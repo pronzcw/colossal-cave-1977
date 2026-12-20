@@ -88,3 +88,14 @@ colossal-cave-1977/
 └── tests/
     └── walkthrough-350.mjs   # 350/350 满分通关 + 1977 忠实度 + 双语 + 存档 + 子路径托管自动化验证
 ```
+
+---
+
+## 致谢与版权声明（Credits & License）
+
+本项目为**免费、开源、非商业**的游戏史文化致敬作品，与任何现代商业重制版无关联。
+
+- **原作与历史文本（Public Domain）**：《Colossal Cave Adventure》最初由 **Will Crowther**（1976）创作，并由 **Don Woods**（1977）扩充至经典 350 分完整版；其原始 `advent.dat` 文本与数据结构属于公有领域（Public Domain）。
+- **引擎逻辑参考（Apache-2.0）**：本项目的 JavaScript 1977 规则引擎参考了 **Brandon Rhodes** 维护的经典 PDP-10 Fortran 忠实移植项目 [`brandon-rhodes/python-adventure`](https://github.com/brandon-rhodes/python-adventure)（Copyright 2010–2015 Brandon Rhodes，Apache License 2.0）。
+- **灵感来源**：机核（GCORES）《游戏帝国》第三季 Vol.1《虚拟世界（上）：3亿年前的石灰岩与现在的电子游戏》（重轻主讲）。
+- **本项目代码与中文译文授权**：采用 [Apache License 2.0](./LICENSE) 开源，欢迎学习、游玩与交流。

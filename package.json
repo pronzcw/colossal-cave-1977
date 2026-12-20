@@ -8,5 +8,5 @@
     "cli": "node play-cli.mjs",
     "test": "node tests/walkthrough-350.mjs"
   },
-  "license": "MIT"
+  "license": "Apache-2.0"
 }
