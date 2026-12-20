@@ -235,6 +235,7 @@ function scrollToBottom() {
 // ---- Quick Command Chips (Strictly spoiler-free, crystal-clear in both ZH and EN) ----
 function renderQuickChips(snap) {
   elQuickChips.innerHTML = '';
+  elQuickChips.classList.toggle('yesno-mode', Boolean(snap.pendingYesNo));
   const isEn = lang === 'en';
   const chips = snap.pendingYesNo
     ? [

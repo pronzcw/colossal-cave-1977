@@ -1054,20 +1054,29 @@ html[data-theme="paper"] .hint-box {
     line-height: 1.25;
   }
   .quick-bar {
-    padding: 5px 10px;
+    padding: 5px 8px;
+    align-items: flex-start;
   }
   .quick-chips {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
   }
-  .quick-chips::-webkit-scrollbar {
-    display: none;
+  .quick-chips.yesno-mode {
+    display: flex;
+    gap: 8px;
+  }
+  .quick-chips.yesno-mode .q-chip {
+    flex: 1;
   }
   .q-chip {
-    flex-shrink: 0;
-    padding: 3px 8px;
-    font-size: 12px;
+    padding: 5px 2px;
+    font-size: 11px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
   }
   .prompt-row {
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
