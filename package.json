@@ -1,0 +1,12 @@
+{
+  "name": "colossal-cave-1977",
+  "version": "1.0.0",
+  "description": "1977 Will Crowther & Don Woods Colossal Cave Adventure (350-point classic edition) — Bilingual EN/ZH Retro CRT & Teletype Web Edition",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "cli": "node play-cli.mjs",
+    "test": "node tests/walkthrough-350.mjs"
+  },
+  "license": "MIT"
+}

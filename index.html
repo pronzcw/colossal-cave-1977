@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="green">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>COLOSSAL CAVE ADVENTURE (1977 · 350 PTS) — 巨洞冒险</title>
+  <meta name="description" content="1977 年 Will Crowther & Don Woods《Colossal Cave Adventure》（巨洞冒险）经典 350 分完整版，中英双语复古 CRT / 电传打字机网页终端，开箱即玩。" />
+  <meta property="og:title" content="《巨洞冒险》Colossal Cave Adventure (1977 · 350 分完整版)" />
+  <meta property="og:description" content="人类电子游戏史上第一个虚拟世界：1977 经典 350 分原汁原味还原，中英双语实时切换，支持手机与电脑浏览器直接游玩。" />
+  <link rel="stylesheet" href="./public/style.css" />
+</head>
+<body>
+  <div class="chassis" id="chassis">
+    <!-- Top Vintage Control Strip -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="status-led" id="statusLed" title="PDP-10 Online"></span>
+        <div class="brand-text">
+          <span class="brand-title">COLOSSAL CAVE ADVENTURE</span>
+          <span class="brand-sub" id="brandSub">1977 CROWTHER &amp; WOODS · 350-PT CLASSIC</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="seg-group" role="group" aria-label="Language">
+          <button class="seg-btn active" data-lang="zh" title="中文界面与中文指令">中文</button>
+          <button class="seg-btn" data-lang="en" title="1977 Original English">EN 1977</button>
+          <button class="seg-btn" data-lang="bilingual" title="中英双语实时对照">双语</button>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="Theme">
+          <button class="seg-btn active" data-theme="green" title="P39 磷绿 CRT 终端">磷绿</button>
+          <button class="seg-btn" data-theme="amber" title="P3 琥珀 CRT 终端">琥珀</button>
+          <button class="seg-btn" data-theme="paper" title="LA36 电传打字机纸带">电传纸</button>
+        </div>
+
+        <div class="btn-group">
+          <button class="ctrl-btn" id="btnSave" title="保存到本地浏览器存档 (SAVE)">存档</button>
+          <button class="ctrl-btn" id="btnLoad" title="读取本地存档 (LOAD)">读档</button>
+          <button class="ctrl-btn" id="btnExport" title="导出完整游玩记录 (.txt)">导出</button>
+          <button class="ctrl-btn" id="btnSound" title="开关电传打字机按键音效">静音</button>
+          <button class="ctrl-btn" id="btnReset" title="重新开始一局新冒险">新局</button>
+          <button class="ctrl-btn accent-btn" id="btnDrawer" title="展开/收起现代辅助面板 (F2)">
+            <span id="drawerBtnLabel">辅助面板</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace" id="workspace">
+      <!-- Retro CRT / Teletype Terminal Pane -->
+      <section class="terminal-bezel">
+        <div class="tractor-strip left-strip" aria-hidden="true"></div>
+        <div class="crt-screen">
+          <div class="crt-scanlines" aria-hidden="true"></div>
+          <div class="crt-vignette" aria-hidden="true"></div>
+
+          <div class="terminal-output" id="terminalOutput" tabindex="0" aria-live="polite"></div>
+
+          <!-- Quick Command Bar (Neutral directions & core verbs only — zero spoilers) -->
+          <div class="quick-bar" id="quickBar">
+            <div class="quick-chips" id="quickChips"></div>
+            <button class="quick-toggle" id="btnQuickToggle" title="展开/折叠快捷指令条">▾</button>
+          </div>
+
+          <!-- Command Input Line -->
+          <form class="prompt-row" id="commandForm" autocomplete="off">
+            <span class="prompt-sigil" id="promptSigil">&gt;</span>
+            <div class="input-wrap">
+              <div class="ghost-hint" id="ghostHint" aria-hidden="true"></div>
+              <input
+                type="text"
+                id="commandInput"
+                class="command-input"
+                placeholder="输入指令（如：进建筑 / N / GET LAMP · Tab 补全 · ↑↓ 翻历史）"
+                spellcheck="false"
+                enterkeyhint="send"
+                autofocus
+              />
+            </div>
+            <button type="submit" class="send-btn" id="btnSend" aria-label="Send">↵</button>
+          </form>
+        </div>
+        <div class="tractor-strip right-strip" aria-hidden="true"></div>
+      </section>
+
+      <!-- Optional Modern Assistant Drawer (Collapsed by default for authentic 1977 blind exploration) -->
+      <aside class="assistant-drawer collapsed" id="assistantDrawer" aria-label="Modern Assistant Panel">
+        <div class="drawer-inner">
+          <div class="drawer-header">
+            <span class="drawer-title" id="drawerTitle">现代探险辅助面板</span>
+            <div class="drawer-header-right">
+              <span class="drawer-badge" id="drawerBadge">零扣分辅助</span>
+              <button class="drawer-close-btn" id="btnDrawerClose" aria-label="Close">✕</button>
+            </div>
+          </div>
+
+          <!-- Score & Vitals -->
+          <div class="card">
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-label" id="lblScore">当前得分</div>
+                <div class="stat-value"><span id="valScore">0</span><span class="stat-max">/350</span></div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label" id="lblTreasures">已存宝藏</div>
+                <div class="stat-value"><span id="valTreasures">0</span><span class="stat-max">/15</span></div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label" id="lblTurns">回合数</div>
+                <div class="stat-value" id="valTurns">0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label" id="lblLives">剩余复活</div>
+                <div class="stat-value" id="valLives">3/3</div>
+              </div>
+            </div>
+
+            <div class="meter-row">
+              <div class="meter-head">
+                <span id="lblLamp">黄铜提灯电量</span>
+                <span id="valLamp">熄灭 · 330 回合</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill" id="lampBar" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Current Location & Exits -->
+          <div class="card">
+            <div class="card-title" id="lblLocation">当前位置与可见出口</div>
+            <div class="loc-name" id="valLocation">—</div>
+            <div class="chip-list" id="exitList"></div>
+          </div>
+
+          <!-- Inventory -->
+          <div class="card">
+            <div class="card-title">
+              <span id="lblInventory">随身背包</span>
+              <span class="card-meta" id="valInvCount">0 / 7</span>
+            </div>
+            <div class="chip-list" id="inventoryList"></div>
+          </div>
+
+          <!-- Auto-Discovered Topology Map -->
+          <div class="card map-card">
+            <div class="card-title">
+              <span id="lblMap">已发现房间拓扑简图</span>
+              <span class="card-meta" id="valMapCount">0 室</span>
+            </div>
+            <div class="map-viewport" id="mapViewport">
+              <svg id="mapSvg" viewBox="-220 -170 440 340" xmlns="http://www.w3.org/2000/svg"></svg>
+              <div class="map-tooltip" id="mapTooltip"></div>
+              <div class="map-controls">
+                <button class="map-reset-btn" id="btnMapZoomIn" title="放大">+</button>
+                <button class="map-reset-btn" id="btnMapZoomOut" title="缩小">−</button>
+                <button class="map-reset-btn" id="btnMapCenter" title="居中到当前房间">◎</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spoiler-Labeled Modern Hint -->
+          <div class="card">
+            <div class="card-title" id="lblHint">卡关攻略提示（含剧透）</div>
+            <button class="hint-trigger" id="btnGetHint">查看当前位置攻略提示（剧透·零扣分）</button>
+            <div class="hint-box hidden" id="hintBox"></div>
+          </div>
+
+          <!-- 15 Treasures Tracker -->
+          <details class="card treasure-details">
+            <summary class="card-title" id="lblTreasureTracker">15 件经典宝藏图鉴</summary>
+            <ul class="treasure-list" id="treasureList"></ul>
+          </details>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Save/Load Modal -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="modalTitle">本地存档管理</span>
+        <button class="modal-close" id="btnModalClose">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./public/app.js"></script>
+</body>
+</html>
