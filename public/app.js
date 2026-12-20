@@ -232,26 +232,32 @@ function scrollToBottom() {
   elOutput.scrollTop = elOutput.scrollHeight;
 }
 
-// ---- Quick Command Chips (Strictly spoiler-free: no secret magic words!) ----
+// ---- Quick Command Chips (Strictly spoiler-free, crystal-clear in both ZH and EN) ----
 function renderQuickChips(snap) {
   elQuickChips.innerHTML = '';
   const isEn = lang === 'en';
   const chips = snap.pendingYesNo
     ? [
-        { label: isEn ? 'YES' : '是 (YES)', cmd: 'yes', cls: 'yesno' },
-        { label: isEn ? 'NO' : '否 (NO)', cmd: 'no', cls: 'yesno' },
+        { label: isEn ? 'YES' : '是 (Y)', cmd: isEn ? 'yes' : '是', cls: 'yesno', title: 'Yes / 确认' },
+        { label: isEn ? 'NO' : '否 (N)', cmd: isEn ? 'no' : '否', cls: 'yesno', title: 'No / 取消' },
       ]
     : [
-        { label: 'N', cmd: 'n' },
-        { label: 'S', cmd: 's' },
-        { label: 'E', cmd: 'e' },
-        { label: 'W', cmd: 'w' },
-        { label: 'U', cmd: 'u' },
-        { label: 'D', cmd: 'd' },
-        { label: isEn ? 'LOOK' : '看 (LOOK)', cmd: 'look' },
-        { label: isEn ? 'INV' : '背包 (INV)', cmd: 'inv' },
-        { label: isEn ? 'SCORE' : '分数', cmd: 'score' },
-        { label: snap.lampOn ? (isEn ? 'LAMP OFF' : '关灯') : (isEn ? 'LAMP ON' : '开灯'), cmd: snap.lampOn ? 'off' : 'on' },
+        { label: isEn ? 'N' : '北 N', cmd: isEn ? 'n' : '北', title: isEn ? 'Go North (N)' : '向北移动 (North / N)' },
+        { label: isEn ? 'S' : '南 S', cmd: isEn ? 's' : '南', title: isEn ? 'Go South (S)' : '向南移动 (South / S)' },
+        { label: isEn ? 'E' : '东 E', cmd: isEn ? 'e' : '东', title: isEn ? 'Go East (E)' : '向东移动 (East / E)' },
+        { label: isEn ? 'W' : '西 W', cmd: isEn ? 'w' : '西', title: isEn ? 'Go West (W)' : '向西移动 (West / W)' },
+        { label: isEn ? 'U' : '上 U', cmd: isEn ? 'u' : '上', title: isEn ? 'Go Up (U)' : '向上移动 (Up / U)' },
+        { label: isEn ? 'D' : '下 D', cmd: isEn ? 'd' : '下', title: isEn ? 'Go Down (D)' : '向下移动 (Down / D)' },
+        { label: isEn ? 'IN' : '进', cmd: isEn ? 'in' : '进', title: isEn ? 'Enter / Go In' : '进入室内/洞口 (In / Enter)' },
+        { label: isEn ? 'OUT' : '出', cmd: isEn ? 'out' : '出', title: isEn ? 'Exit / Go Out' : '离开出去 (Out / Exit)' },
+        { label: isEn ? 'LOOK' : '观察', cmd: isEn ? 'look' : '观察', title: isEn ? 'Look around (LOOK)' : '重新观察当前房间 (LOOK)' },
+        { label: isEn ? 'INV' : '背包', cmd: isEn ? 'inv' : '背包', title: isEn ? 'Check Inventory (INV)' : '查看随身携带物品 (INV)' },
+        { label: isEn ? 'SCORE' : '分数', cmd: isEn ? 'score' : '分数', title: isEn ? 'Check Score (SCORE)' : '查看当前分数 (SCORE)' },
+        {
+          label: snap.lampOn ? (isEn ? 'LAMP OFF' : '关灯') : (isEn ? 'LAMP ON' : '开灯'),
+          cmd: snap.lampOn ? (isEn ? 'off' : '关灯') : (isEn ? 'on' : '开灯'),
+          title: isEn ? 'Toggle Brass Lamp' : '开关黄铜提灯（亮处关灯可省电）',
+        },
       ];
 
   for (const c of chips) {
@@ -259,6 +265,7 @@ function renderQuickChips(snap) {
     btn.type = 'button';
     btn.className = 'q-chip' + (c.cls ? ' ' + c.cls : '');
     btn.textContent = c.label;
+    if (c.title) btn.title = c.title;
     btn.addEventListener('click', () => {
       submitCommand(c.cmd);
       elInput.focus();
@@ -266,6 +273,64 @@ function renderQuickChips(snap) {
     elQuickChips.appendChild(btn);
   }
 }
+
+const EXIT_LABELS_ZH = {
+  north: '北 (N)',
+  south: '南 (S)',
+  east: '东 (E)',
+  west: '西 (W)',
+  ne: '东北 (NE)',
+  nw: '西北 (NW)',
+  se: '东南 (SE)',
+  sw: '西南 (SW)',
+  upward: '上 (U)',
+  d: '下 (D)',
+  inward: '进 (IN)',
+  out: '出 (OUT)',
+  enter: '进入',
+  back: '返回',
+  building: '进建筑',
+  road: '道路',
+  hill: '山坡',
+  forest: '森林',
+  valley: '溪谷',
+  stream: '小溪',
+  downstream: '下游',
+  upstream: '上游',
+  gully: '沟壑',
+  slit: '岩缝',
+  depression: '凹地',
+  entrance: '入口',
+  surface: '地面',
+  passage: '通道',
+  crawl: '爬行',
+  canyon: '峡谷',
+  hall: '大厅',
+  pit: '竖井',
+  staircase: '石阶',
+  steps: '台阶',
+  dome: '穹顶',
+  crack: '裂缝',
+  climb: '攀爬',
+  jump: '跳跃',
+  cross: '过桥',
+  over: '跨过',
+  across: '穿过',
+  debris: '碎屑室',
+  cobble: '鹅卵石',
+  slab: '巨石板室',
+  bedquilt: '百衲洞',
+  oriental: '东方室',
+  cavern: '溶洞',
+  shell: '贝壳室',
+  reservoir: '蓄水池',
+  dark: '黑暗室',
+  giant: '巨人厅',
+  barren: '荒室',
+  fork: '岔口',
+  view: '绝景',
+  office: '办公室',
+};
 
 // ---- Assistant Side Panel & SVG Auto-Map ----
 function updateAssistantPanel() {
@@ -302,7 +367,8 @@ function updateAssistantPanel() {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip';
-      b.textContent = ex.toUpperCase();
+      b.textContent =
+        lang === 'en' ? ex.toUpperCase() : EXIT_LABELS_ZH[ex] || ex.toUpperCase();
       b.addEventListener('click', () => {
         submitCommand(ex);
         elInput.focus();
