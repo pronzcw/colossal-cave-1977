@@ -1005,7 +1005,7 @@ html[data-theme="paper"] .hint-box {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .topbar {
     padding: 6px 10px;
     gap: 6px;
